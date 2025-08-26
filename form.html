@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Questionnaire • AI Hair Health{% endblock %}
+{% block content %}
+<h2>Hair Fall Risk Questionnaire</h2>
+<form action="{{ url_for('predict_form') }}" method="POST" class="smart-form">
+  <div class="grid-2">
+    {% for f in features %}
+      <label class="form-row">
+        <span>{{ f }}</span>
+        {% set rng = hints.get(f) %}
+        {% if f == 'Age' %}
+          <input type="number" name="{{ f }}" min="{{ rng[0] }}" max="{{ rng[1] }}" placeholder="e.g., 28" required>
+        {% elif f in ['Genetics','Smoking'] %}
+          <select name="{{ f }}">
+            <option value="0">No</option>
+            <option value="1">Yes</option>
+          </select>
+        {% else %}
+          <select name="{{ f }}">
+            <option value="0">None</option>
+            <option value="1">Mild</option>
+            <option value="2">Moderate</option>
+            <option value="3">High</option>
+            <option value="4">Severe</option>
+          </select>
+        {% endif %}
+      </label>
+    {% endfor %}
+  </div>
+  <button class="btn primary" type="submit">Predict Risk</button>
+</form>
+<p class="small mute">Note: This is an educational tool and does not replace professional medical advice.</p>
+{% endblock %}

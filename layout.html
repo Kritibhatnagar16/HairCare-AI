@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>{% block title %}Hair Disease Detection{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <h1>AI Hair Disease Detection</h1>
+        <nav>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('upload') }}">Upload Image</a>
+            <a href="{{ url_for('form') }}">Predict Hair Loss</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+            <a href="{{ url_for('project') }}">Project Details</a>
+            <a href="{{ url_for('track') }}">Track Predictions</a>
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <p>&copy; 2025 AI Hair Disease Detection. All rights reserved.By Kriti Bhatnagar</p>
+    </footer>
+</body>
+</html>

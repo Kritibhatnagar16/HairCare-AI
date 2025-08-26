@@ -1,0 +1,35 @@
+```html
+{% extends 'base.html' %}
+{% block title %}Project • AI Hair Health{% endblock %}
+{% block content %}
+<h2>Project Overview</h2>
+<p>This application combines a Convolutional Neural Network (CNN) for hair/scalp image analysis with a machine-learning classifier for hair fall risk estimation from questionnaire inputs.</p>
+
+<h3>Tech Stack</h3>
+<ul>
+  <li><strong>Backend:</strong> Flask</li>
+  <li><strong>CV Model:</strong> TensorFlow/Keras (`model.h5`)</li>
+  <li><strong>Tabular Model:</strong> scikit-learn (`hairfall_model.lib`)</li>
+  <li><strong>Frontend:</strong> HTML, CSS, JavaScript</li>
+</ul>
+
+<h3>How It Works</h3>
+<ol>
+  <li><strong>Upload/Capture:</strong> Users provide a hair/scalp image or use the camera.</li>
+  <li><strong>Preprocessing:</strong> Images are resized and normalized for the CNN.</li>
+  <li><strong>Prediction:</strong> CNN outputs probabilities for <em>bald</em> vs <em>not bald</em>.</li>
+  <li><strong>Questionnaire:</strong> Users answer lifestyle/health factors, which feed a tabular model.</li>
+  <li><strong>Results:</strong> We present probabilities, risk gauge, and evidence-based tips.</li>
+</ol>
+
+<h3>Notes</h3>
+<ul>
+  <li>Ensure your `CLASS_NAMES` ordering matches the model’s training order.</li>
+  <li>Keep preprocessing identical to training (image size, scaling, feature encodings).</li>
+  <li>Use <em>Track</em> to export anonymized history as CSV for analysis.</li>
+</ul>
+{% endblock %}
+
+```
+
+
