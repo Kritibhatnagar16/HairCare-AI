@@ -21,11 +21,35 @@ app.register_blueprint(records.bp)
 app.register_blueprint(accounts.bp)
 app.jinja_env.globals["csrf_token"] = records.csrf_token
 
-# Question choices come from your survey file, so labels always match the data
-with open("Predict Hair Fall.csv", encoding="utf-8-sig") as f:
-    rows = list(csv.DictReader(f))
-QUESTIONS = {col: sorted({r[col].strip() for r in rows if r[col].strip()})
-             for col in rows[0] if col.strip() not in ("Id", "Age", "Hair Loss")}
+## Questionnaire choices: use the CSV locally when available.
+# On deployment, use these defaults if the CSV is not included.
+csv_path = Path("Predict Hair Fall.csv")
+
+if csv_path.exists():
+    with open(csv_path, encoding="utf-8-sig") as f:
+        rows = list(csv.DictReader(f))
+
+    QUESTIONS = {
+        col: sorted({r[col].strip() for r in rows if r[col].strip()})
+        for col in rows[0]
+        if col.strip() not in ("Id", "Age", "Hair Loss")
+    }
+else:
+    QUESTIONS = {
+        "Genetics": ["No", "Yes"],
+        "Hormonal Changes": ["No", "Yes"],
+        "Medical Conditions": ["No known condition", "Eczema", "Psoriasis", "Other"],
+        "Medications & Treatments": ["None", "Antibiotics", "Other"],
+        "Nutritional Deficiencies ": [
+            "No known deficiency", "Iron deficiency",
+            "Protein deficiency", "Biotin deficiency", "Other"
+        ],
+        "Stress": ["Low", "Moderate", "High"],
+        "Poor Hair Care Habits ": ["No", "Yes"],
+        "Environmental Factors": ["No", "Yes"],
+        "Smoking": ["No", "Yes"],
+        "Weight Loss ": ["No", "Yes"]
+    }
 
 # (group, condition, status)
 CONDITIONS = [
