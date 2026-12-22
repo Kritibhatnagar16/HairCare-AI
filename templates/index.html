@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Home • AI Hair Health{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>AI Hair Disease Detection & Hair Fall Prediction</h1>
+    <p>Upload or capture a photo for instant scalp analysis, or take our science-backed questionnaire to estimate hair fall risk.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="{{ url_for('upload') }}">Analyze Photo</a>
+      <a class="btn" href="{{ url_for('form') }}">Hair Fall Questionnaire</a>
+    </div>
+  </div>
+  <div class="hero-art"></div>
+</section>
+
+<section class="features">
+  <div class="feature">
+    <h3>Computer Vision</h3>
+    <p>Deep CNN classifies images as <strong>bald</strong> or <strong>not bald</strong>.</p>
+  </div>
+  <div class="feature">
+    <h3>Risk Estimation</h3>
+    <p>Tabular ML model predicts likelihood of hair fall using lifestyle & health factors.</p>
+  </div>
+  <div class="feature">
+    <h3>Actionable Guidance</h3>
+    <p>Personalized tips & next steps based on your results.</p>
+  </div>
+</section>
+```
+
+```html
+<section class="cards">
+  <article class="card">
+    <h4>Privacy-first</h4>
+    <p>Images stay on your device/server. No third-party sharing.</p>
+  </article>
+  <article class="card">
+    <h4>Educational</h4>
+    <p>This tool supports learning & awareness. Not a medical diagnosis.</p>
+  </article>
+  <article class="card">
+    <h4>Responsive</h4>
+    <p>Works great on desktop and mobile.</p>
+  </article>
+</section>
+{% endblock %}
+```

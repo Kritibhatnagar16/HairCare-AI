@@ -1,0 +1,26 @@
+{% extends "hc/base.html" %}
+{% block content %}
+<h1 class="h3">My history</h1>
+<p class="small text-muted">Guests: linked to this browser only. Log in to keep your history.</p>
+{% if items|length > 1 %}
+<form method="get" action="/compare" class="card p-3 mb-3">
+  <strong>Compare two analyses</strong>
+  <div class="row g-2 mt-1">
+    {% for name in ["a", "b"] %}<div class="col"><select class="form-select" name="{{ name }}" aria-label="Analysis {{ name }}" required>
+      <option value="">Choose…</option>{% for id, created, r in items %}<option value="{{ id }}">{{ created }}</option>{% endfor %}</select></div>{% endfor %}
+  </div><button class="btn btn-teal btn-sm mt-2 align-self-start">Compare</button>
+</form>{% endif %}
+{% for id, created, results in items %}
+<div class="card p-3 mb-3"><strong>{{ created }}</strong>
+  <img src="/photo/{{ id }}.jpg" class="rounded my-2" style="max-width:200px" alt="Saved photo">
+  {% for r in results %}<div class="text-capitalize">{{ r.sign }}: {{ r.status }}</div>{% endfor %}
+  <div class="d-flex gap-2 mt-2">
+    <a class="btn btn-teal btn-sm" href="/report/{{ id }}.pdf">Download PDF</a>
+    <form method="post" action="/history/{{ id }}/delete">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      <button class="btn btn-outline-danger btn-sm">Delete report and photo</button>
+    </form>
+  </div>
+</div>
+{% else %}<p>No saved analyses yet. <a href="/analysis">Analyse an image</a>.</p>{% endfor %}
+{% endblock %}

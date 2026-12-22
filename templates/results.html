@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Results • AI Hair Health{% endblock %}
+{% block content %}
+<h2>Results</h2>
+
+{% if mode == 'image' %}
+  <div class="result-grid">
+    <div>
+      <img src="{{ url_for('static', filename=image_file) }}" alt="Analyzed Image" class="result-img"/>
+    </div>
+    <div>
+      <h3>Image Analysis</h3>
+      <p><strong>Predicted:</strong> {{ label.replace('_',' ').title() }}</p>
+      <div class="bars">
+        <div class="bar"><span>Not Bald</span><div style="width: {{ (probs[0]*100)|round(2) }}%"></div></div>
+        <div class="bar"><span>Bald</span><div style="width: {{ (probs[1]*100)|round(2) }}%"></div></div>
+      </div>
+      {% if info %}
+        <h4>{{ info.title }}</h4>
+        <p>{{ info.desc }}</p>
+        <ul>
+          {% for s in info.solutions %}
+            <li>{{ s }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+      <a class="btn" href="{{ url_for('upload') }}">Analyze Another</a>
+    </div>
+  </div>
+{% endif %}
+
+{% if mode == 'form' %}
+  <div class="panel">
+    <h3>Hair Fall Risk</h3>
+    <div class="gauge">
+      <div class="gauge-fill" style="width: {{ risk_pct }}%"></div>
+    </div>
+    <p><strong>Estimated Risk:</strong> {{ risk_pct }}%</p>
+    <p><strong>Risk Band:</strong> {{ band }}</p>
+
+    <h4>Recommendations</h4>
+    <ul>
+      {% for a in advice %}
+        <li>{{ a }}</li>
+      {% endfor %}
+    </ul>
+
+    <div class="cta-row">
+      <a class="btn" href="{{ url_for('form') }}">Retake Questionnaire</a>
+      <a class="btn" href="{{ url_for('track') }}">View History</a>
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

@@ -34,7 +34,7 @@ app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 
 # ===== Load Models =====
 MODEL_CNN_PATH = os.path.join(APP_ROOT, 'model.h5')
-MODEL_TABULAR_PATH = os.path.join(APP_ROOT, 'hairfall_model.lib')
+MODEL_TABULAR_PATH = os.path.join(APP_ROOT, 'hair_model.lib')
 
 cnn_model = None
 hairfall_model = None
@@ -383,36 +383,3 @@ def uploaded_file(filename):
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5000))
     app.run(host='0.0.0.0', port=port, debug=True)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -1,0 +1,14 @@
+{% extends "hc/base.html" %}
+{% block content %}
+<h1 class="h3">Compare analyses</h1>
+<div class="alert alert-info">Comparisons are only meaningful when lighting, camera distance, angle and hair condition are similar. These results are experimental and mostly inconclusive.</div>
+<div class="row g-3">
+{% for id, created, results in pair %}
+  <div class="col-md-6"><div class="card p-3"><strong>{{ "Earlier" if loop.first else "Later" }}: {{ created }}</strong>
+    <img src="/photo/{{ id }}.jpg" class="w-100 rounded my-2" alt="Photo from {{ created }}">
+    {% for r in results %}<div class="text-capitalize">{{ r.sign }}: {{ r.status }}</div>{% endfor %}
+  </div></div>
+{% endfor %}
+</div>
+<a class="btn btn-outline-secondary mt-3" href="/history">Back to history</a>
+{% endblock %}

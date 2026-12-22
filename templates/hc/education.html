@@ -1,0 +1,24 @@
+{% extends "hc/base.html" %}
+{% block content %}
+<h1 class="h3">Hair Health Education</h1>
+<p class="small text-muted">General information, awaiting review by a dermatologist.</p>
+<div class="row g-3">
+{% for title, text in [
+ ("Hair fall", "Shedding some hair daily is normal. Sudden or heavy shedding is worth checking."),
+ ("Baldness", "Pattern hair loss is often inherited. Earlier advice gives more options."),
+ ("Grey hair", "Greying is mainly related to age and genetics. Very early greying can be discussed with a doctor."),
+ ("Dandruff", "Flaking is common. Anti-dandruff shampoo may help; seek advice if it persists or the skin is inflamed."),
+ ("Dry hair", "Heat, bleaching and harsh handling can dry hair. Gentle washing and conditioner may help."),
+ ("Daily care", "Be gentle with wet hair, limit high heat and avoid very tight hairstyles."),
+ ("See a dermatologist", "For patchy or sudden loss, pain, sores, pus, marked redness or lasting itching.")] %}
+  <div class="col-md-6"><div class="card p-3 h-100"><h2 class="h5">{{ title }}</h2>{{ text }}</div></div>
+{% endfor %}
+</div>
+<h2 class="h4 mt-4">Scalp signs / स्कैल्प के लक्षण</h2>
+{% for en, hi in [
+ ("Flakes: wash regularly and avoid scratching. See a doctor if they persist.", "रूसी जैसी पपड़ी: नियमित रूप से बाल धोएँ और खुजलाएँ नहीं। बनी रहे तो डॉक्टर से मिलें।"),
+ ("Scaling: do not pick at scales. Thick or painful patches need a doctor.", "पपड़ीदार त्वचा: पपड़ी को न नोचें। मोटे या दर्द वाले धब्बे हों तो डॉक्टर को दिखाएँ।"),
+ ("Oiliness: use a mild shampoo as often as your scalp needs.", "तैलीय स्कैल्प: ज़रूरत के अनुसार हल्के शैम्पू से बाल धोएँ।")] %}
+<div class="card p-3 mb-2"><div>{{ en }}</div><div lang="hi">{{ hi }}</div></div>
+{% endfor %}
+{% endblock %}

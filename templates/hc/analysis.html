@@ -1,0 +1,143 @@
+{% extends "hc/base.html" %}
+{% block content %}
+<div class="mx-auto" style="max-width:720px">
+  <h1 class="h3">Scalp check</h1>
+  <div class="card p-3 mb-3">
+    <strong>For a useful result</strong>
+    <ul class="mb-1 small">
+      <li>Use a <b>magnified close-up</b> of the scalp (for example from a scalp camera). Normal selfies will not work.</li>
+      <li>Use bright, even light and hold the camera steady so the picture is sharp.</li>
+      <li>Do not use filters. Photograph the area you are worried about.</li>
+    </ul>
+  </div>
+  <div class="card p-3">
+    <label class="form-label" for="file">1. Upload a photo</label>
+    <input class="form-control mb-3" type="file" id="file" accept="image/jpeg,image/png">
+    <div class="d-flex gap-2 flex-wrap mb-3">
+      <button class="btn btn-outline-primary" id="open">Or use camera</button>
+      <button class="btn btn-outline-primary d-none" id="switch">Switch camera</button>
+      <button class="btn btn-primary d-none" id="capture">Take photo</button>
+    </div>
+    <video class="w-100 rounded d-none" id="video" autoplay playsinline muted></video>
+    <img class="w-100 rounded d-none" id="preview" alt="Selected image">
+    <label class="d-block mt-3"><input type="checkbox" id="save"> Save this photo and result to my history</label>
+    <div class="d-flex gap-2 mt-3">
+      <button class="btn btn-teal" id="run" disabled>2. Check my scalp</button>
+      <button class="btn btn-outline-secondary" id="clear">Remove / retake</button>
+    </div>
+  </div>
+  <div id="out" class="mt-3" aria-live="polite"></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const NAMES = {flakes: "Flakes (dandruff-like)", scaling: "Scaling (dry, scaly skin)", oiliness: "Oily-looking scalp"};
+const MEANING = {
+  flakes: "Small white or grey flakes on the scalp or hair.",
+  scaling: "Larger dry patches of skin that peel or flake.",
+  oiliness: "A shiny, greasy look on the scalp."};
+const TIPS = {
+  flakes: "Wash regularly with a mild shampoo and avoid scratching.",
+  scaling: "Do not pick at scales. Ask a doctor about thick or painful patches.",
+  oiliness: "Washing with a mild shampoo as often as your scalp needs may help."};
+let image = null, stream = null, facing = "environment";
+
+function show(el, on) { $(el).classList.toggle("d-none", !on); }
+function stopCamera() {
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  stream = null;
+  ["video", "capture", "switch"].forEach(e => show(e, false));
+}
+function choose(blob) {
+  stopCamera(); image = blob;
+  URL.revokeObjectURL($("preview").src);
+  $("preview").src = URL.createObjectURL(blob);
+  show("preview", true); $("run").disabled = false; $("out").innerHTML = "";
+}
+function reset() {
+  stopCamera(); image = null; $("file").value = "";
+  show("preview", false); $("run").disabled = true; $("out").innerHTML = "";
+}
+function message(text) { $("out").innerHTML = `<div class="alert alert-warning">${text}</div>`; }
+async function openCamera() {
+  reset();
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing } });
+    $("video").srcObject = stream;
+    ["video", "capture", "switch"].forEach(e => show(e, true));
+  } catch (e) { message("The camera is not available. Please allow camera access in your browser."); }
+}
+function card(r) {
+  const name = NAMES[r.sign] || r.sign;
+  const how = r.tier === "good" ? "Reliability: good" : "Reliability: moderate";
+  const proof = `In our test this check was right ${r.accuracy}% of the time (small test).`;
+  const guide = `<a class="small care-link" href="/care/${r.sign}" data-sign="${r.sign}">Read the care guide</a><div class="care-box mt-2 d-none"></div>`;
+  if (r.status === "Seen") return `<div class="card p-3 mb-2 border-warning"><strong>${name}: likely seen</strong>
+    <div class="small text-muted">${MEANING[r.sign]}</div><div class="mt-1">${TIPS[r.sign]}</div>
+    <div class="small text-muted mt-1">${how}. ${proof}</div>${guide}</div>`;
+  if (r.status === "Close call") return `<div class="card p-3 mb-2"><strong>${name}: close call</strong>
+    <div class="small text-muted">The photo sits between "seen" and "not seen". Try a sharper close-up.</div>
+    <div class="small text-muted">${how}. ${proof}</div>${guide}</div>`;
+  if (r.status === "Not seen") return `<div class="card p-3 mb-2"><strong>${name}: not seen</strong>
+    <div class="small text-muted">${how}. ${proof}</div>${guide}</div>`;
+  return "";
+}
+function summary(results) {
+  const live = results.filter(r => r.status !== "Coming soon");
+  const seen = live.filter(r => r.status === "Seen").map(r => NAMES[r.sign]);
+  const soon = results.filter(r => r.status === "Coming soon").map(r => NAMES[r.sign]);
+  const head = seen.length ? `Likely seen in this photo: ${seen.join(", ")}.`
+    : "No signs seen in this photo.";
+  const note = soon.length ? ` Coming soon: ${soon.join(", ")}.` : "";
+  return `<div class="alert alert-info"><b>${head}</b>${note}<br><span class="small">This is an AI estimate, not a diagnosis.</span></div>`;
+}
+$("file").onchange = e => e.target.files[0] && choose(e.target.files[0]);
+$("open").onclick = openCamera;
+$("switch").onclick = () => { facing = facing === "user" ? "environment" : "user"; openCamera(); };
+$("capture").onclick = () => {
+  const v = $("video"), c = document.createElement("canvas");
+  if (!v.videoWidth) return;
+  c.width = v.videoWidth; c.height = v.videoHeight;
+  c.getContext("2d").drawImage(v, 0, 0);
+  c.toBlob(choose, "image/jpeg", 0.95);
+};
+$("clear").onclick = reset;
+// Show care guides inside this page so the photo and results stay put
+$("out").addEventListener("click", async e => {
+  const link = e.target.closest(".care-link");
+  if (!link) return;
+  e.preventDefault();
+  const box = link.nextElementSibling;
+  if (!box.innerHTML) {
+    try {
+      const res = await fetch(`/care/${link.dataset.sign}?embed=1`);
+      if (!res.ok) throw new Error();
+      box.innerHTML = await res.text();
+    } catch (err) { window.open(link.href, "_blank", "noopener"); return; }
+  }
+  const open = box.classList.toggle("d-none") === false;
+  link.textContent = open ? "Hide the care guide" : "Read the care guide";
+});
+$("run").onclick = async () => {
+  const body = new FormData();
+  body.append("image", image, "scalp.jpg");
+  body.append("csrf", "{{ csrf_token() }}");
+  body.append("save", $("save").checked ? "1" : "0");
+  $("run").disabled = true;
+  $("out").innerHTML = '<div class="text-center"><div class="spinner-border text-info"></div><p>Checking your photo…</p></div>';
+  try {
+    const data = await (await fetch("/analyse", { method: "POST", body })).json();
+    if (data.error) { message(data.error + " Please try another photo."); return; }
+    let html = summary(data.results) + data.results.map(card).join("");
+    if (data.heatmap) html += `<figure class="mt-3"><img class="w-100 rounded" src="${data.heatmap}" alt="Heatmap">
+      <figcaption class="small text-muted">Warmer colours show where the tool looked when checking ${NAMES[data.heatmap_sign]}. It does not prove anything is there.</figcaption></figure>`;
+    html += `<details class="mt-2 small"><summary>Technical details</summary>
+      <p>Raw model scores (not percentages): ${data.results.map(r => `${r.sign} ${r.score}`).join(", ")}.<br>
+      Trained on a small public set of magnified scalp images. See a dermatologist if you are worried, or if you have pain, redness, sores or sudden hair loss.</p></details>`;
+    if (data.record) html += `<a class="btn btn-teal mt-2" href="/report/${data.record}.pdf">Download PDF report</a>`;
+    html += ` <a class="btn btn-outline-secondary mt-2" href="/education">Hair care tips</a>`;
+    $("out").innerHTML = html;
+  } catch (e) { message("Something went wrong. Please try again."); }
+  finally { $("run").disabled = !image; }
+};
+</script>
+{% endblock %}

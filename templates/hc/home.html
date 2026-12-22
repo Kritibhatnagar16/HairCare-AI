@@ -1,0 +1,69 @@
+{% extends "hc/base.html" %}
+{% block content_wrap %}
+<main>
+<section class="container py-5">
+  <div class="row align-items-center g-5">
+    <div class="col-md-7">
+      <h1 class="display-5">Check your scalp with a close-up photo</h1>
+      <p class="fs-5 text-muted mt-3">Upload or capture a magnified scalp image. HairCare AI checks the photo, looks for an oily-looking scalp, and tells you plainly when it cannot be sure.</p>
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <a class="btn btn-teal btn-lg" href="/analysis">Check my scalp</a>
+        <a class="btn btn-outline-navy btn-lg" href="/assessment">Answer hair-fall questions</a>
+      </div>
+      <p class="small text-muted mt-3">Experimental prototype. Not a medical diagnosis.</p>
+    </div>
+    <div class="col-md-5 text-center">
+      <svg class="lens" viewBox="0 0 320 320" role="img" aria-label="Illustration of a magnified scalp photo in a viewfinder">
+        <defs><clipPath id="c"><circle cx="160" cy="160" r="118"/></clipPath></defs>
+        <circle cx="160" cy="160" r="118" fill="#f1e2d6"/>
+        <g clip-path="url(#c)" fill="none" stroke="#0e2238" stroke-width="3" stroke-linecap="round" opacity=".85">
+          <path d="M30 70 C110 110 150 170 120 280"/><path d="M70 40 C140 100 190 160 170 300"/>
+          <path d="M120 30 C180 90 240 150 230 300"/><path d="M180 30 C230 80 280 140 300 260"/>
+          <path d="M20 160 C90 170 160 190 200 300"/><path d="M40 250 C110 230 200 200 300 90"/>
+          <path d="M240 30 C270 70 300 110 310 170"/>
+        </g>
+        <g fill="none" stroke="#0f8f8c" stroke-width="5" stroke-linecap="round">
+          <path d="M22 70 V22 H70"/><path d="M250 22 H298 V70"/><path d="M298 250 V298 H250"/><path d="M70 298 H22 V250"/>
+        </g>
+        <path d="M150 160 H170 M160 150 V170" stroke="#0f8f8c" stroke-width="2"/>
+      </svg>
+      <p class="small text-muted">Illustration</p>
+    </div>
+  </div>
+</section>
+
+<section class="band py-5"><div class="container">
+  <h2 class="h3 mb-4">How it works</h2>
+  <div class="row g-4">
+    {% for title, text in [("Add a photo", "Upload one, or take it with your camera. Use a magnified close-up in good light."), ("We check the photo", "Dark, blurry, small or unreadable photos are rejected before any analysis."), ("Read the result", "You get plain-language answers and a heatmap of where the tool looked.")] %}
+    <div class="col-md-4"><div class="step"><h3 class="h5">{{ loop.index }}. {{ title }}</h3><p class="mb-0 text-muted">{{ text }}</p></div></div>
+    {% endfor %}
+  </div>
+</div></section>
+
+<section class="container py-5">
+  <div class="row g-5">
+    <div class="col-md-5">
+      <h2 class="h3">What it can and cannot do today</h2>
+      <p class="text-muted">On {{ stats.images }} photos it had never seen, the oily-scalp check was right {{ stats.accuracy }}% of the time and the flakes check {{ stats.flakes }}%. Always guessing the common oily-scalp answer would be right {{ stats.guess }}% of the time. These are small tests, so results are hints, not diagnoses.</p>
+      <p class="text-muted">The scaling check is not accurate enough yet, so it is listed as coming soon. The model was trained on magnified scalp photos, so normal selfies will not work.</p>
+    </div>
+    <div class="col-md-7">
+      {% for group, items in conditions|groupby(0) %}
+      <h3 class="h6 mt-3 mb-1">{{ group }}</h3>
+      {% for c in items %}<div class="status-row"><span>{{ c[1] }}</span>
+        <span class="chip {{ 'chip-ok' if c[2] == 'Experimental' else ('chip-dev' if c[2] == 'In development' else 'chip-plan') }}">{{ c[2] }}</span></div>{% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band py-5"><div class="container" style="max-width:800px">
+  <h2 class="h3 mb-3">Questions</h2>
+  <details><summary>Can I use a normal selfie?</summary><p class="text-muted">No. The tool was trained on magnified scalp images. A selfie will give meaningless results.</p></details>
+  <details><summary>Does it diagnose a condition?</summary><p class="text-muted">No. It points out visible signs in a photo. Only a doctor can diagnose a condition.</p></details>
+  <details><summary>What happens to my photo?</summary><p class="text-muted">It is checked in memory and not stored unless you tick the box to save it. Saved photos are visible only to your browser or account, and you can delete them.</p></details>
+  <details><summary>Which languages are supported?</summary><p class="text-muted">The interface is in English. Some care tips are also in Hindi on the Learn page.</p></details>
+</div></section>
+</main>
+{% endblock %}

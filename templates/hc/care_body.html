@@ -1,0 +1,12 @@
+  <h1 class="h3">{{ g.title }}: care guide</h1>
+  <div class="alert alert-info small">General information, not a diagnosis or a prescription.</div>
+  <h2 class="h5">What it is</h2><p>{{ g.what }}</p>
+  <h2 class="h5">What may cause it</h2><p>{{ g.may }}</p>
+  <h2 class="h5">What may help</h2><ul>{% for i in g.care %}<li>{{ i }}</li>{% endfor %}</ul>
+  <h2 class="h5">What to avoid</h2><ul>{% for i in g.avoid %}<li>{{ i }}</li>{% endfor %}</ul>
+  <h2 class="h5">Shampoo and oil</h2><p>{{ g.ingredients }}</p>
+  {% if products %}<h3 class="h6">Products listed by this site</h3>
+  <p class="small text-muted">Chosen by the site owner. Not a medical recommendation.</p>
+  {% for p in products %}<div class="status-row"><span>{{ p.name }}{% if p.note %} <span class="text-muted small">{{ p.note }}</span>{% endif %}</span>
+    {% if p.link %}<a href="{{ p.link }}" rel="noopener" target="_blank">View</a>{% endif %}</div>{% endfor %}{% endif %}
+  <h2 class="h5 mt-3">See a doctor if</h2><p>{{ g.doctor }}</p>

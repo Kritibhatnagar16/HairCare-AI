@@ -1,0 +1,28 @@
+{% extends "hc/base.html" %}
+{% block content %}
+<h1 class="h3">Hair Fall Questionnaire</h1>
+<p>This summarises your answers. It does not calculate a risk score, because the earlier model was not reliable.</p>
+{% if answers %}
+<div class="card p-3 mb-3"><h2 class="h5">Your answers</h2>
+  <dl class="row mb-0">{% for k, v in answers.items() %}<dt class="col-sm-6">{{ k }}</dt><dd class="col-sm-6">{{ v }}</dd>{% endfor %}</dl>
+</div>
+<div class="alert alert-info">Hair fall has many possible causes. Consider seeing a dermatologist if it is sudden, patchy, persistent, or comes with itching, pain or redness.</div>
+<a class="btn btn-teal" href="/care/hairfall">Read the hair fall guide</a>
+<a class="btn btn-outline-navy" href="/assessment">Start again</a>
+{% else %}
+<form method="post" class="card p-3">
+  <div class="row g-3">
+    <div class="col-md-6"><label class="form-label" for="age">Age</label>
+      <input class="form-control" id="age" name="Age" type="number" min="18" max="100" required></div>
+    {% for question, choices in questions.items() %}
+    <div class="col-md-6"><label class="form-label" for="q{{ loop.index }}">{{ question }}</label>
+      <select class="form-select" id="q{{ loop.index }}" name="{{ question }}" required>
+        <option value="">Choose…</option>
+        {% for c in choices %}<option>{{ c }}</option>{% endfor %}
+      </select></div>
+    {% endfor %}
+  </div>
+  <button class="btn btn-teal mt-3">Show summary</button>
+</form>
+{% endif %}
+{% endblock %}

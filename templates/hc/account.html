@@ -1,0 +1,22 @@
+{% extends "hc/base.html" %}
+{% block content %}
+<div class="mx-auto" style="max-width:420px">
+{% if session.user %}
+  <h1 class="h3">{{ session.user }}</h1>
+  <form method="post" action="/logout" class="mb-3"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="btn btn-teal">Log out</button></form>
+  <form method="post" action="/account/delete"><input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label class="d-block mb-2"><input type="checkbox" required> Permanently delete my account, reports and photos</label>
+    <button class="btn btn-outline-danger">Delete account</button></form>
+{% else %}
+  <h1 class="h3">Log in or register</h1>
+  {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+  <form method="post" class="card p-3">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label for="name">Username</label><input class="form-control mb-2" id="name" name="name" required>
+    <label for="password">Password</label><input class="form-control mb-3" id="password" type="password" name="password" required>
+    <button class="btn btn-teal mb-2" name="action" value="login">Log in</button>
+    <button class="btn btn-outline-secondary" name="action" value="register">Create account</button>
+  </form>
+{% endif %}
+</div>
+{% endblock %}

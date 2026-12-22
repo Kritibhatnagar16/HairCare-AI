@@ -1,0 +1,5 @@
+{% extends "hc/base.html" %}
+{% block content %}
+<h1 class="h3">Admin</h1>
+<dl class="card p-3">{% for k, v in stats.items() %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}</dl>
+{% endblock %}
