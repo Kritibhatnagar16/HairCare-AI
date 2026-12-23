@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HairCare AI</title>
+<title>HairCare AI | AI scalp check</title>
+<meta name="description" content="Experimental AI scalp check from a close-up photo, with plain-language results and care guides.">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -14,7 +16,7 @@ h1,h2,h3,.h3,.h4,.h5{font-weight:700;letter-spacing:-.01em}
 .text-muted{color:var(--slate)!important}
 a{color:var(--teal-dark)}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-.site-nav{border-bottom:1px solid var(--line);background:#fff}
+.site-nav{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:20}
 .site-nav .brand{font-weight:700;color:var(--ink);text-decoration:none;font-size:1.2rem}
 .site-nav .brand span{color:var(--teal)}
 .site-nav .nav-link{color:var(--ink);font-weight:500}
@@ -31,6 +33,13 @@ a{color:var(--teal-dark)}
 .status-row{display:flex;justify-content:space-between;gap:1rem;padding:.4rem 0;border-bottom:1px solid var(--line)}
 summary{cursor:pointer;font-weight:600;padding:.8rem 0}
 details{border-bottom:1px solid var(--line)}
+.icon{width:46px;height:46px;border-radius:12px;background:#d9f2ee;color:var(--teal-dark);display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.feature{border:1px solid var(--line);border-radius:.9rem;padding:1.4rem;height:100%;background:#fff;transition:border-color .15s}
+.feature:hover{border-color:var(--teal)}
+.stat{font-size:2.2rem;font-weight:700;color:var(--teal-dark);line-height:1.1}
+.hero-band{background:var(--mist);border-bottom:1px solid var(--line)}
+.lens-wrap{background:#fff;border:1px solid var(--line);border-radius:1.5rem;padding:1.5rem;display:inline-block}
+.cta{background:var(--ink);color:#fff;border-radius:1.2rem}
 footer{background:var(--ink);color:#c9d6e2}
 footer a{color:#fff}
 </style>
@@ -50,8 +59,19 @@ footer a{color:#fff}
   </div>
 </div></nav>
 {% block content_wrap %}<main class="container py-4">{% block content %}{% endblock %}</main>{% endblock %}
-<footer class="mt-5 py-4"><div class="container small">
-  <strong>HairCare AI</strong> is an experimental research prototype. It does not diagnose any condition. See a dermatologist if you are worried about your hair or scalp.
+<footer class="mt-5 py-5"><div class="container small">
+  <div class="row g-4">
+    <div class="col-md-5"><strong class="fs-6 text-white">HairCare AI</strong>
+      <p class="mt-2 mb-0">An experimental research prototype. It does not diagnose any condition. See a dermatologist if you are worried about your hair or scalp.</p></div>
+    <div class="col-md-3"><strong class="text-white">Explore</strong>
+      <ul class="list-unstyled mt-2 mb-0">
+        <li><a href="/analysis">Check my scalp</a></li><li><a href="/assessment">Hair-fall questions</a></li>
+        <li><a href="/education">Learn</a></li><li><a href="/about">About</a></li></ul></div>
+    <div class="col-md-4"><strong class="text-white">Designed and built by</strong>
+      <p class="mt-2 mb-0">Kriti Bhatnagar<br><a href="mailto:bhatnagarkriti65@gmail.com">bhatnagarkriti65@gmail.com</a></p></div>
+  </div>
+  <hr class="border-secondary my-4">
+  <div>&copy; 2026 Kriti Bhatnagar. All rights reserved.</div>
 </div></footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>

@@ -6,13 +6,3 @@ static/images/uploads/
 static/images/samples/
 user_history.csv
 __pycache__/
-
-# Private files and local data
-instance/
-data/
-*.zip
-.env
-__pycache__/
-.ipynb_checkpoints/
-venv/
-uploads/

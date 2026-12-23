@@ -21,35 +21,11 @@ app.register_blueprint(records.bp)
 app.register_blueprint(accounts.bp)
 app.jinja_env.globals["csrf_token"] = records.csrf_token
 
-## Questionnaire choices: use the CSV locally when available.
-# On deployment, use these defaults if the CSV is not included.
-csv_path = Path("Predict Hair Fall.csv")
-
-if csv_path.exists():
-    with open(csv_path, encoding="utf-8-sig") as f:
-        rows = list(csv.DictReader(f))
-
-    QUESTIONS = {
-        col: sorted({r[col].strip() for r in rows if r[col].strip()})
-        for col in rows[0]
-        if col.strip() not in ("Id", "Age", "Hair Loss")
-    }
-else:
-    QUESTIONS = {
-        "Genetics": ["No", "Yes"],
-        "Hormonal Changes": ["No", "Yes"],
-        "Medical Conditions": ["No known condition", "Eczema", "Psoriasis", "Other"],
-        "Medications & Treatments": ["None", "Antibiotics", "Other"],
-        "Nutritional Deficiencies ": [
-            "No known deficiency", "Iron deficiency",
-            "Protein deficiency", "Biotin deficiency", "Other"
-        ],
-        "Stress": ["Low", "Moderate", "High"],
-        "Poor Hair Care Habits ": ["No", "Yes"],
-        "Environmental Factors": ["No", "Yes"],
-        "Smoking": ["No", "Yes"],
-        "Weight Loss ": ["No", "Yes"]
-    }
+# Question choices come from your survey file, so labels always match the data
+with open("Predict Hair Fall.csv", encoding="utf-8-sig") as f:
+    rows = list(csv.DictReader(f))
+QUESTIONS = {col: sorted({r[col].strip() for r in rows if r[col].strip()})
+             for col in rows[0] if col.strip() not in ("Id", "Age", "Hair Loss")}
 
 # (group, condition, status)
 CONDITIONS = [
@@ -117,6 +93,11 @@ def care(sign):
         abort(404)
     page = "hc/care_body.html" if request.args.get("embed") else "hc/care.html"
     return render_template(page, g=guide, products=advice.products_for(sign))
+
+
+@app.get("/about")
+def about():
+    return render_template("hc/about.html")
 
 
 @app.get("/education")

@@ -1,0 +1,13 @@
+{% extends "hc/base.html" %}
+{% block content %}
+<div class="mx-auto" style="max-width:720px">
+  <h1 class="h3">About HairCare AI</h1>
+  <p>HairCare AI is a research prototype that checks a close-up scalp photo for an oily look and flakes, and explains the result in plain language.</p>
+  <h2 class="h5">How it was built</h2>
+  <p>A MobileNetV2 image model trained with TensorFlow on public magnified scalp images, a Flask web app, OpenCV photo checks, Grad-CAM heatmaps, and a SQLite database for private history.</p>
+  <h2 class="h5">Limits</h2>
+  <p>It was trained on a small public dataset and tested on a few dozen photos. It has not been clinically validated and cannot diagnose any condition.</p>
+  <h2 class="h5">Contact</h2>
+  <p>Designed and built by Kriti Bhatnagar.<br><a href="mailto:bhatnagarkriti65@gmail.com">bhatnagarkriti65@gmail.com</a></p>
+</div>
+{% endblock %}

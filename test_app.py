@@ -23,7 +23,7 @@ def token(client):
 class AppTest(unittest.TestCase):
     def test_pages(self):
         client = site.app.test_client()
-        for url in ["/", "/analysis", "/assessment", "/education", "/history"]:
+        for url in ["/", "/analysis", "/assessment", "/education", "/history", "/about"]:
             self.assertEqual(client.get(url).status_code, 200, url)
 
     def test_bad_file_and_missing_token(self):

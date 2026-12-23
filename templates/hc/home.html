@@ -1,69 +1,90 @@
 {% extends "hc/base.html" %}
 {% block content_wrap %}
 <main>
-<section class="container py-5">
-  <div class="row align-items-center g-5">
-    <div class="col-md-7">
-      <h1 class="display-5">Check your scalp with a close-up photo</h1>
-      <p class="fs-5 text-muted mt-3">Upload or capture a magnified scalp image. HairCare AI checks the photo, looks for an oily-looking scalp, and tells you plainly when it cannot be sure.</p>
-      <div class="d-flex flex-wrap gap-2 mt-4">
-        <a class="btn btn-teal btn-lg" href="/analysis">Check my scalp</a>
-        <a class="btn btn-outline-navy btn-lg" href="/assessment">Answer hair-fall questions</a>
-      </div>
-      <p class="small text-muted mt-3">Experimental prototype. Not a medical diagnosis.</p>
+<section class="hero-band"><div class="container py-5"><div class="row align-items-center g-5 py-md-4">
+  <div class="col-md-7">
+    <span class="chip chip-ok mb-3">Experimental AI prototype</span>
+    <h1 class="display-4 fw-bold">Understand your scalp from a close-up photo</h1>
+    <p class="fs-5 text-muted mt-3">Upload or capture a magnified scalp image. HairCare AI checks the photo, looks for an oily scalp and flakes, explains the result in plain words and gives you a care guide.</p>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+      <a class="btn btn-teal btn-lg" href="/analysis"><i class="bi bi-camera"></i> Check my scalp</a>
+      <a class="btn btn-outline-navy btn-lg" href="/assessment">Hair-fall questions</a>
     </div>
-    <div class="col-md-5 text-center">
-      <svg class="lens" viewBox="0 0 320 320" role="img" aria-label="Illustration of a magnified scalp photo in a viewfinder">
-        <defs><clipPath id="c"><circle cx="160" cy="160" r="118"/></clipPath></defs>
-        <circle cx="160" cy="160" r="118" fill="#f1e2d6"/>
-        <g clip-path="url(#c)" fill="none" stroke="#0e2238" stroke-width="3" stroke-linecap="round" opacity=".85">
-          <path d="M30 70 C110 110 150 170 120 280"/><path d="M70 40 C140 100 190 160 170 300"/>
-          <path d="M120 30 C180 90 240 150 230 300"/><path d="M180 30 C230 80 280 140 300 260"/>
-          <path d="M20 160 C90 170 160 190 200 300"/><path d="M40 250 C110 230 200 200 300 90"/>
-          <path d="M240 30 C270 70 300 110 310 170"/>
-        </g>
-        <g fill="none" stroke="#0f8f8c" stroke-width="5" stroke-linecap="round">
-          <path d="M22 70 V22 H70"/><path d="M250 22 H298 V70"/><path d="M298 250 V298 H250"/><path d="M70 298 H22 V250"/>
-        </g>
-        <path d="M150 160 H170 M160 150 V170" stroke="#0f8f8c" stroke-width="2"/>
-      </svg>
-      <p class="small text-muted">Illustration</p>
-    </div>
+    <p class="small text-muted mt-3 mb-0">Free to try. No account needed. Not a medical diagnosis.</p>
   </div>
-</section>
+  <div class="col-md-5 text-center"><div class="lens-wrap">
+    <svg class="lens" viewBox="0 0 320 320" role="img" aria-label="Illustration of hair strands on a magnified scalp in a viewfinder">
+      <defs><clipPath id="c"><circle cx="160" cy="160" r="118"/></clipPath></defs>
+      <circle cx="160" cy="160" r="118" fill="#f3dfd0"/>
+      <g clip-path="url(#c)" stroke-linecap="round" fill="none">
+        {% for i in range(26) %}{% set x = 30 + (i * 47) % 260 %}{% set y = 50 + (i * 71) % 240 %}
+        <circle cx="{{ x }}" cy="{{ y }}" r="3" fill="#c9a58c"/>
+        <path d="M{{ x }} {{ y }} q {{ 10 + i % 5 * 4 }} -{{ 24 + i % 4 * 6 }} {{ 34 + i % 3 * 8 }} -{{ 40 + i % 5 * 6 }}" stroke="#16263a" stroke-width="{{ 2.4 + i % 3 * 0.5 }}"/>
+        {% endfor %}
+      </g>
+      <g fill="none" stroke="#0f8f8c" stroke-width="5" stroke-linecap="round">
+        <path d="M22 70 V22 H70"/><path d="M250 22 H298 V70"/><path d="M298 250 V298 H250"/><path d="M70 298 H22 V250"/></g>
+    </svg><div class="small text-muted">Illustration</div></div></div>
+</div></div></section>
+
+<section class="container py-5"><div class="row g-4 text-center">
+  <div class="col-md-4"><div class="stat">{{ stats.accuracy }}%</div><div class="text-muted">oily-scalp check, right on {{ stats.images }} unseen photos</div></div>
+  <div class="col-md-4"><div class="stat">{{ stats.flakes }}%</div><div class="text-muted">flakes check, same test (moderate reliability)</div></div>
+  <div class="col-md-4"><div class="stat">0</div><div class="text-muted">photos saved unless you choose to</div></div>
+</div><p class="small text-muted text-center mt-3 mb-0">Small research test. Results are hints, not diagnoses.</p></section>
 
 <section class="band py-5"><div class="container">
-  <h2 class="h3 mb-4">How it works</h2>
+  <h2 class="h2 mb-4">Everything in one place</h2>
   <div class="row g-4">
-    {% for title, text in [("Add a photo", "Upload one, or take it with your camera. Use a magnified close-up in good light."), ("We check the photo", "Dark, blurry, small or unreadable photos are rejected before any analysis."), ("Read the result", "You get plain-language answers and a heatmap of where the tool looked.")] %}
-    <div class="col-md-4"><div class="step"><h3 class="h5">{{ loop.index }}. {{ title }}</h3><p class="mb-0 text-muted">{{ text }}</p></div></div>
+    {% for icon, title, text in [
+      ("cloud-upload", "Upload or use your camera", "Works on phones and laptops. Preview, retake or remove before you analyse."),
+      ("shield-check", "Photo quality check", "Dark, blurry, small or unreadable photos are rejected with a clear reason."),
+      ("chat-square-text", "Plain-language results", "Each result says what was seen and how often that check was right in testing."),
+      ("bullseye", "Heatmap explanation", "See which part of the photo the AI looked at. It is an explanation, not proof."),
+      ("journal-medical", "Care guides", "General tips, ingredients to look for and when to see a doctor."),
+      ("clock-history", "Private history and reports", "Save results, compare photos over time and download a PDF. Delete anytime.")] %}
+    <div class="col-md-4"><div class="feature"><div class="icon mb-3"><i class="bi bi-{{ icon }}"></i></div>
+      <h3 class="h5">{{ title }}</h3><p class="mb-0 text-muted">{{ text }}</p></div></div>
     {% endfor %}
   </div>
 </div></section>
 
 <section class="container py-5">
-  <div class="row g-5">
-    <div class="col-md-5">
-      <h2 class="h3">What it can and cannot do today</h2>
-      <p class="text-muted">On {{ stats.images }} photos it had never seen, the oily-scalp check was right {{ stats.accuracy }}% of the time and the flakes check {{ stats.flakes }}%. Always guessing the common oily-scalp answer would be right {{ stats.guess }}% of the time. These are small tests, so results are hints, not diagnoses.</p>
-      <p class="text-muted">The scaling check is not accurate enough yet, so it is listed as coming soon. The model was trained on magnified scalp photos, so normal selfies will not work.</p>
-    </div>
-    <div class="col-md-7">
-      {% for group, items in conditions|groupby(0) %}
-      <h3 class="h6 mt-3 mb-1">{{ group }}</h3>
-      {% for c in items %}<div class="status-row"><span>{{ c[1] }}</span>
-        <span class="chip {{ 'chip-ok' if c[2] == 'Experimental' else ('chip-dev' if c[2] == 'In development' else 'chip-plan') }}">{{ c[2] }}</span></div>{% endfor %}
-      {% endfor %}
-    </div>
+  <h2 class="h2 mb-4">How it works</h2>
+  <div class="row g-4">
+    {% for title, text in [("Add a photo", "Upload one, or take it with your camera. Use a magnified close-up in good light."), ("We check it", "The photo is checked for size, light and sharpness before any analysis."), ("Read your result", "Get a plain answer for each check, a heatmap and a care guide.")] %}
+    <div class="col-md-4"><div class="step"><h3 class="h5">{{ loop.index }}. {{ title }}</h3><p class="mb-0 text-muted">{{ text }}</p></div></div>
+    {% endfor %}
   </div>
 </section>
 
-<section class="band py-5"><div class="container" style="max-width:800px">
-  <h2 class="h3 mb-3">Questions</h2>
+<section class="band py-5"><div class="container"><div class="row g-5">
+  <div class="col-md-5">
+    <h2 class="h2">Honest about what it can do</h2>
+    <p class="text-muted">Flakes and oily scalp are the two checks that work today. Scaling is still being trained. The model learned from magnified scalp photos, so normal selfies will not work.</p>
+    <p class="text-muted mb-0">Hair fall, baldness and grey hair are planned. They need more data before we show any result.</p>
+  </div>
+  <div class="col-md-7">
+    {% for group, items in conditions|groupby(0) %}
+    <h3 class="h6 mt-3 mb-1">{{ group }}</h3>
+    {% for c in items %}<div class="status-row"><span>{{ c[1] }}</span>
+      <span class="chip {{ 'chip-ok' if c[2] == 'Experimental' else ('chip-dev' if c[2] == 'In development' else 'chip-plan') }}">{{ c[2] }}</span></div>{% endfor %}
+    {% endfor %}
+  </div>
+</div></div></section>
+
+<section class="container py-5" style="max-width:800px">
+  <h2 class="h2 mb-3">Questions</h2>
   <details><summary>Can I use a normal selfie?</summary><p class="text-muted">No. The tool was trained on magnified scalp images. A selfie will give meaningless results.</p></details>
   <details><summary>Does it diagnose a condition?</summary><p class="text-muted">No. It points out visible signs in a photo. Only a doctor can diagnose a condition.</p></details>
   <details><summary>What happens to my photo?</summary><p class="text-muted">It is checked in memory and not stored unless you tick the box to save it. Saved photos are visible only to your browser or account, and you can delete them.</p></details>
   <details><summary>Which languages are supported?</summary><p class="text-muted">The interface is in English. Some care tips are also in Hindi on the Learn page.</p></details>
+</section>
+
+<section class="container pb-4"><div class="cta p-5 text-center">
+  <h2 class="h2">Try it with a close-up scalp photo</h2>
+  <p class="mb-4" style="color:#c9d6e2">It takes less than a minute.</p>
+  <a class="btn btn-teal btn-lg" href="/analysis">Check my scalp</a>
 </div></section>
 </main>
 {% endblock %}

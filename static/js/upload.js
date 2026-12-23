@@ -39,7 +39,7 @@
     const videoTrack = mediaStream.getVideoTracks()[0];
     const imageCapture = new ImageCapture(videoTrack);
     imageCapture.takePhoto().then(blob=>{ showImagePreview(blob,'camera'); stopCamera(); })
-    .catch(()=>{
+    .catch(()=>{ 
       const canvas=document.createElement('canvas'); canvas.width=cameraStream.videoWidth; canvas.height=cameraStream.videoHeight;
       canvas.getContext('2d').drawImage(cameraStream,0,0,canvas.width,canvas.height);
       canvas.toBlob(blob=>{ showImagePreview(blob,'camera'); stopCamera(); },'image/jpeg');
